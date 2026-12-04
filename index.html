@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3eee3">
+<meta name="description" content="كلمة حياة — اقرأ الكتاب المقدس، احفظ الآيات، وسجّل تأملاتك.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
 <title>كلمة حياة</title>
 <style>
 :root{--bg:#f4efe5;--surface:#fffdf8;--text:#29291f;--muted:#777568;--accent:#68764e;--line:#e5dece}
@@ -41,7 +45,7 @@ button:active{transform:scale(.96)}button:focus-visible,.word-link:focus-visible
 </style>
 </head>
 <body>
-<header><div class="wrap head"><div><h1>كلمة حياة</h1><p class="tag">كلمتك مصباح لرجلي ونور لسبيلي</p></div><button id="theme" aria-label="تغيير المظهر">◐ المظهر</button></div></header>
+<header><div class="wrap head"><div><h1>كلمة حياة</h1><p class="tag">كلمتك مصباح لرجلي ونور لسبيلي</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="installApp" type="button">＋ تثبيت التطبيق</button><button id="theme" aria-label="تغيير المظهر">◐ المظهر</button></div></div></header>
 <div class="wrap">
 <nav aria-label="التنقل"><button class="tab active" data-page="home">الرئيسية</button><button class="tab" data-page="bible">الكتاب المقدس</button><button class="tab" data-page="notes">تأملاتي</button><button class="tab" data-page="tasks">مهامي</button><button class="tab" data-page="stats">إحصائياتي</button></nav>
 <main id="app"></main>
