@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kalemat-hayat-v1';
+const CACHE_NAME = 'kalemat-hayat-v2';
 const BASE = self.registration.scope;
 const APP_FILES = ['.', 'index.html', 'manifest.webmanifest', 'icon.svg'];
 
