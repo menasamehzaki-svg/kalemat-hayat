@@ -44,10 +44,79 @@ button:active{transform:scale(.96)}button:focus-visible,.word-link:focus-visible
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 .map-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.map-stage{background:linear-gradient(145deg,#e9e1ce,#d8e0d2);border:1px solid var(--line);border-radius:18px;padding:8px;overflow:hidden}.map-stage svg{display:block;width:100%;height:auto;max-height:430px}.map-route{fill:none;stroke:#8c633e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 7}.map-pin{cursor:pointer;outline:none}.map-pin circle{fill:#fffdf8;stroke:#68764e;stroke-width:4}.map-pin text{font-size:12px;fill:#303629;font-weight:700;paint-order:stroke;stroke:#f8f3e8;stroke-width:3px;stroke-linejoin:round}.map-pin.active circle{fill:#c7d49e;stroke:#40512e;stroke-width:6}.map-places{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.map-places button{font-size:.9rem}.map-places button.active{background:var(--accent);color:white}.map-place-details{padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);min-height:75px}.map-disclaimer{font-size:.82rem;margin:12px 2px 0}.map-water{fill:#d5e5e6}.map-land{fill:#e9dfc8;stroke:#9c927a;stroke-width:2}.map-region{fill:#d7d2b7;stroke:#b6aa8e;stroke-width:1.5}.map-label{font-size:13px;fill:#6f6b5c;font-weight:700}@media(max-width:520px){.map-stage{padding:2px}.map-pin text{font-size:10px}.map-tabs button{flex:1 1 42%}}
+
+/* Refined visual language, accessible motion and local reading controls */
+:root{--bg:#f5f1e8;--surface:#fffdf9;--text:#282a22;--muted:#77796e;--accent:#68794f;--accent-strong:#52653b;--accent-soft:#e8eddf;--line:#e4dfd3;--shadow:0 12px 32px #38351f0c;--font-size:17px;--reading-leading:1.95;--reading-width:100%;--radius:22px}
+[data-theme="dark"]{--bg:#171b17;--surface:#222922;--text:#f2f0e8;--muted:#b4b9ac;--accent:#b9c99a;--accent-strong:#d1ddb8;--accent-soft:#354332;--line:#3a4638;--shadow:0 14px 35px #0004}
+[data-accent="olive"]{--accent:#68794f;--accent-strong:#52653b;--accent-soft:#e8eddf}
+[data-accent="terracotta"]{--accent:#a65f49;--accent-strong:#874632;--accent-soft:#f3e5df}
+[data-accent="blue"]{--accent:#557b91;--accent-strong:#3d6278;--accent-soft:#e1edf2}
+[data-accent="plum"]{--accent:#80627f;--accent-strong:#674b67;--accent-soft:#eee5ef}
+[data-accent="sand"]{--accent:#9a7845;--accent-strong:#7b5c31;--accent-soft:#f1e9d8}
+[data-theme="dark"][data-accent="olive"]{--accent:#b9c99a;--accent-strong:#d1ddb8;--accent-soft:#354332}
+[data-theme="dark"][data-accent="terracotta"]{--accent:#d49a83;--accent-strong:#e6b5a2;--accent-soft:#49342d}
+[data-theme="dark"][data-accent="blue"]{--accent:#9bc2d6;--accent-strong:#c0dbe8;--accent-soft:#2c414c}
+[data-theme="dark"][data-accent="plum"]{--accent:#c5a4c4;--accent-strong:#ddc3dc;--accent-soft:#443446}
+[data-theme="dark"][data-accent="sand"]{--accent:#d5b77e;--accent-strong:#ead09e;--accent-soft:#483d2b}
+body{font-size:var(--font-size);font-family:var(--reader-font,system-ui,-apple-system,"Segoe UI",sans-serif);background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 38%),var(--bg);transition:background-color .3s,color .3s}
+header{position:relative;overflow:hidden;background:color-mix(in srgb,var(--surface) 92%,var(--accent) 8%);border-bottom:1px solid var(--line);box-shadow:0 5px 24px #2222}
+header:after{content:"";position:absolute;inset:auto -10% -65px 35%;height:110px;border-radius:50%;background:color-mix(in srgb,var(--accent) 8%,transparent);pointer-events:none}
+h1{letter-spacing:-.04em;font-weight:850}
+.tag{font-size:.92rem}
+.wrap{max-width:1040px}
+nav{gap:9px;padding:16px 0;scrollbar-width:thin}
+.tab{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-radius:999px;padding:9px 15px;background:color-mix(in srgb,var(--surface) 85%,var(--bg));font-size:.91rem}
+.tab:before{font-size:1rem;line-height:1}
+.tab[data-page="home"]:before{content:"⌂"}.tab[data-page="bible"]:before{content:"▤"}.tab[data-page="maps"]:before{content:"⌖"}.tab[data-page="notes"]:before{content:"✎"}.tab[data-page="tasks"]:before{content:"☑"}.tab[data-page="stats"]:before{content:"▥"}
+.tab.active{box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 22%,transparent);transform:translateY(-1px)}
+.header-action{display:inline-flex;align-items:center;gap:6px;border-radius:14px;font-size:.86rem;padding:8px 11px;background:var(--surface);box-shadow:var(--shadow)}
+.header-action span{font-size:1.12rem;color:var(--accent)}
+.hero,.card{border-radius:var(--radius);border-color:color-mix(in srgb,var(--line) 85%,var(--accent) 15%);box-shadow:var(--shadow);padding:clamp(16px,3vw,24px);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--accent-soft) 58%,var(--surface)))}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid color-mix(in srgb,var(--accent) 16%,transparent);border-radius:50%;left:-70px;bottom:-115px;box-shadow:0 0 0 18px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 38px color-mix(in srgb,var(--accent) 3%,transparent);pointer-events:none}
+.card h2{font-weight:800;letter-spacing:-.02em}
+button{border-radius:14px;font-weight:650;transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .22s,border-color .22s,box-shadow .22s,color .22s}
+button:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 5px 15px color-mix(in srgb,var(--accent) 12%,transparent);transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+.primary,.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary,[data-theme="dark"] .tab.active{color:#172016}
+input,textarea,select{font-family:inherit;border-radius:14px;accent-color:var(--accent)}
+input:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:1px;border-color:var(--accent)}
+.verse{font-size:calc(var(--font-size) * 1.08);line-height:var(--reading-leading);padding:14px 7px;animation:verseEnter .42s cubic-bezier(.2,.7,.2,1) both}
+.verse-num{font-variant-numeric:tabular-nums;background:var(--accent-soft);border-radius:8px;text-align:center;padding:0 4px}
+.study-workspace,.reading-progress,.map-place-details{border-radius:18px}
+.map-stage{border-radius:20px;box-shadow:inset 0 0 0 1px #ffffff55}
+.map-route{stroke-dasharray:10 9;animation:routeFlow 12s linear infinite}
+.map-pin circle{transition:r .22s,fill .22s,stroke-width .22s;transform-box:fill-box;transform-origin:center}
+.map-pin:hover circle,.map-pin.active circle{r:13}
+.page-enter{animation:pageEnter .42s cubic-bezier(.2,.75,.2,1) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(16px) scale(.992);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes verseEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes routeFlow{to{stroke-dashoffset:-190}}
+@keyframes floatGlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.settings-backdrop{position:fixed;inset:0;z-index:3000;background:#10150f99;backdrop-filter:blur(7px);display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:fadeIn .22s ease}
+.settings-panel{width:min(100%,560px);max-height:min(88vh,780px);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 24px 90px #0005;animation:sheetIn .34s cubic-bezier(.2,.8,.2,1)}
+.settings-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.settings-head h2{margin:0}.settings-section{padding:14px 0;border-top:1px solid var(--line)}
+.settings-section h3{font-size:1rem;margin:0 0 10px;color:var(--accent)}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+.settings-row label{font-size:.92rem}.settings-row input[type=range]{max-width:54%;margin:0;accent-color:var(--accent)}
+.settings-row select{max-width:58%;padding:8px;background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.palette{display:flex;gap:12px;flex-wrap:wrap}.swatch{width:42px;height:42px;border-radius:50%;padding:0;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line)}.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}
+.swatch[data-color=olive]{background:#68794f}.swatch[data-color=terracotta]{background:#a65f49}.swatch[data-color=blue]{background:#557b91}.swatch[data-color=plum]{background:#80627f}.swatch[data-color=sand]{background:#9a7845}
+.settings-preview{padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:var(--font-size);line-height:var(--reading-leading);margin-top:10px}
+.settings-foot{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.icon-mark{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:14px;background:var(--accent-soft);color:var(--accent-strong);font-size:1.15rem;margin-inline-end:8px;vertical-align:middle}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(36px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(min-width:700px){.settings-backdrop{align-items:center}.settings-panel{border-radius:26px}}
+@media(max-width:560px){.head{align-items:flex-start}.head>div:last-child{justify-content:flex-end}.header-action{font-size:.77rem;padding:7px 9px}.tab{padding:8px 12px}.settings-row{align-items:flex-start;flex-direction:column}.settings-row input[type=range],.settings-row select{max-width:none;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><div><h1>كلمة حياة</h1><p class="tag">كلمتك مصباح لرجلي ونور لسبيلي</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="installApp" type="button">＋ تثبيت التطبيق</button><button id="theme" aria-label="تغيير المظهر">◐ المظهر</button></div></div></header>
+<header><div class="wrap head"><div><h1>كلمة حياة</h1><p class="tag">كلمتك مصباح لرجلي ونور لسبيلي</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="installApp" type="button" class="header-action"><span aria-hidden="true">⇩</span> تثبيت</button><button id="openSettings" type="button" class="header-action" aria-label="إعدادات القراءة والمظهر"><span aria-hidden="true">☷</span> تخصيص</button><button id="theme" class="header-action" aria-label="تغيير المظهر"><span aria-hidden="true">◐</span> المظهر</button></div></div></header>
 <div class="wrap">
 <nav aria-label="التنقل"><button class="tab active" data-page="home">الرئيسية</button><button class="tab" data-page="bible">الكتاب المقدس</button><button class="tab" data-page="maps">الخرائط</button><button class="tab" data-page="notes">تأملاتي</button><button class="tab" data-page="tasks">مهامي</button><button class="tab" data-page="stats">إحصائياتي</button></nav>
 <main id="app"></main>
@@ -55,6 +124,37 @@ button:active{transform:scale(.96)}button:focus-visible,.word-link:focus-visible
 </div>
 <script>
 const app=document.querySelector('#app');
+
+const appearanceDefaults={accent:'olive',font:'system',size:17,leading:1.95,motion:true};
+function readAppearance(){try{return {...appearanceDefaults,...JSON.parse(localStorage.getItem('kh-appearance')||'{}')}}catch(e){return {...appearanceDefaults}}}
+function applyAppearance(){
+ const p=readAppearance(),root=document.documentElement;
+ root.dataset.accent=p.accent||'olive';root.dataset.motion=p.motion===false?'off':'on';
+ const fonts={system:'system-ui,-apple-system,"Segoe UI",sans-serif',tahoma:'Tahoma,Arial,sans-serif',naskh:'"Noto Naskh Arabic",serif',serif:'Georgia,"Times New Roman",serif'};
+ root.style.setProperty('--reader-font',fonts[p.font]||fonts.system);
+ root.style.setProperty('--font-size',(p.size||17)+'px');
+ root.style.setProperty('--reading-leading',String(p.leading||1.95));
+}
+function saveAppearance(p){localStorage.setItem('kh-appearance',JSON.stringify(p));applyAppearance()}
+function openSettings(){
+ const p=readAppearance(),root=document.createElement('div');root.className='settings-backdrop';root.id='settingsBackdrop';
+ root.innerHTML='<section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-head"><div><h2 id="settingsTitle">تخصيص شكل التطبيق</h2><p class="muted" style="margin:2px 0 0;font-size:.86rem">اضبط القراءة والألوان بالطريقة اللي تريحك</p></div><button type="button" id="closeSettings" aria-label="إغلاق">✕</button></div><div class="settings-section"><h3>لون الواجهة</h3><div class="palette" role="group" aria-label="اختيار اللون"><button class="swatch" data-color="olive" aria-label="زيتوني" title="زيتوني"></button><button class="swatch" data-color="terracotta" aria-label="طوبي" title="طوبي"></button><button class="swatch" data-color="blue" aria-label="أزرق هادئ" title="أزرق هادئ"></button><button class="swatch" data-color="plum" aria-label="موف" title="موف"></button><button class="swatch" data-color="sand" aria-label="رملي" title="رملي"></button></div></div><div class="settings-section"><h3>الخط والقراءة</h3><div class="settings-row"><label for="readerFont">نوع الخط</label><select id="readerFont"><option value="system">خط الجهاز الافتراضي</option><option value="tahoma">Tahoma</option><option value="naskh">نسخ (إذا كان مثبتًا على الجهاز)</option><option value="serif">Serif كلاسيكي</option></select></div><div class="settings-row"><label for="readerSize">حجم الخط: <strong id="readerSizeValue"></strong></label><input id="readerSize" type="range" min="14" max="26" step="1"></div><div class="settings-row"><label for="readerLeading">تباعد السطور: <strong id="readerLeadingValue"></strong></label><input id="readerLeading" type="range" min="1.5" max="2.6" step=".05"></div><div class="settings-preview" id="readerPreview">«كلمتك مصباح لرجلي ونور لسبيلي»<br><small>معاينة شكل النص وحجم الخط وتباعد السطور.</small></div></div><div class="settings-section"><h3>الحركة والمؤثرات</h3><div class="settings-row"><label for="motionToggle">الحركات والانتقالات</label><select id="motionToggle"><option value="on">مفعّلة</option><option value="off">هادئة / إيقاف الحركة</option></select></div><p class="settings-foot">إعداداتك تُحفظ على هذا الجهاز وتعمل دون إنترنت. الخطوط غير المثبتة على جهازك قد لا تظهر.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button id="resetAppearance">استعادة الافتراضي</button><button class="primary" id="doneSettings">تم</button></div></div></section>';
+ document.body.appendChild(root);
+ const $=id=>root.querySelector('#'+id);
+ const refresh=()=>{const q=readAppearance();$('readerFont').value=q.font;$('readerSize').value=q.size;$('readerSizeValue').textContent=q.size+' px';$('readerLeading').value=q.leading;$('readerLeadingValue').textContent=Number(q.leading).toFixed(2);$('motionToggle').value=q.motion===false?'off':'on';root.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===q.accent)));$('readerPreview').style.fontFamily=getReaderFont(q.font);$('readerPreview').style.fontSize=q.size+'px';$('readerPreview').style.lineHeight=q.leading};
+ const getReaderFont=f=>({system:'system-ui,sans-serif',tahoma:'Tahoma,Arial,sans-serif',naskh:'"Noto Naskh Arabic",serif',serif:'Georgia,serif'}[f]||'system-ui,sans-serif');
+ const update=patch=>{saveAppearance({...readAppearance(),...patch});refresh()};
+ root.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>update({accent:b.dataset.color}));
+ $('readerFont').onchange=()=>update({font:$('readerFont').value});
+ $('readerSize').oninput=()=>update({size:Number($('readerSize').value)});
+ $('readerLeading').oninput=()=>update({leading:Number($('readerLeading').value)});
+ $('motionToggle').onchange=()=>update({motion:$('motionToggle').value==='on'});
+ const close=()=>root.remove();$('closeSettings').onclick=close;$('doneSettings').onclick=close;
+ root.onclick=e=>{if(e.target===root)close()};
+ $('resetAppearance').onclick=()=>{saveAppearance({...appearanceDefaults});refresh()};
+ refresh();$('closeSettings').focus();
+}
+
 const views={
 home:`<section class="hero"><p style="color:var(--accent);font-weight:700">سلام ونعمة</p><h2>أهلاً بك في كلمة حياة</h2><p class="muted">مساحتك اليومية لقراءة الكتاب المقدس والتأمل في كلمة الله ومتابعة خطواتك الروحية.</p></section><div class="grid"><section class="card"><h2>📖 الكتاب المقدس</h2><p class="muted">انتقل إلى قسم القراءة والدراسة.</p><button data-open="bible">افتح القسم</button></section><section class="card"><h2>✍️ دفتر التأمل</h2><p class="muted">احتفظ بتأملاتك وأفكارك.</p><button data-open="notes">اكتب تأملك</button></section><section class="card"><h2>✓ مهامي</h2><p class="muted">تابع عاداتك وخطواتك اليومية.</p><button data-open="tasks">تابع مهامك</button></section></div>`,
 bible:`<section class="card"><h2>الكتاب المقدس</h2><p class="muted">ترجمة سميث وفاندايك · 1865</p><div class="bible-tools"><label for="bibleBook">السفر</label><select id="bibleBook"><optgroup label="العهد القديم — القانونية الأولى (39 سفرًا)" id="oldBooks"></optgroup><optgroup label="العهد الجديد (27 سفرًا)" id="newBooks"></optgroup></select><label for="bibleChapter">الإصحاح</label><select id="bibleChapter"></select><input id="bibleSearch" placeholder="ابحث في السفر الحالي..." aria-label="ابحث في السفر الحالي"><p id="bibleStatus" class="muted" role="status">اختر سفرًا لبدء القراءة.</p></div><div class="reading-progress"><span id="readingProgressText" class="muted">تقدم القراءة في السفر: 0%</span><button id="markChapterRead">علّم الإصحاح كمقروء</button></div><p class="swipe-hint">اسحب يمينًا أو يسارًا للتنقل بين الإصحاحات</p><div id="bibleText"></div><div id="wordModalRoot"></div><section class="study-workspace" id="chapterStudy"><h3>دفتر دراسة الإصحاح</h3><p class="muted" id="studyChapterLabel">سجّل ملاحظاتك أثناء القراءة، وستُحفظ لكل سفر وإصحاح على هذا الجهاز.</p><div class="study-fields"><div><label for="studyObserve">ماذا يقول النص؟ — ملاحظات</label><textarea id="studyObserve" placeholder="اكتب الكلمات أو الأفكار المتكررة..."></textarea></div><div><label for="studyUnderstand">ماذا أفهم؟ — المعنى</label><textarea id="studyUnderstand" placeholder="ما الفكرة الرئيسية؟ وما السياق؟"></textarea></div><div><label for="studyApply">كيف أطبّق؟ — حياتي</label><textarea id="studyApply" placeholder="خطوة عملية أقدر أعيشها..."></textarea></div><div><label for="studyPrayer">صلاة من الإصحاح</label><textarea id="studyPrayer" placeholder="اكتب صلاة قصيرة نابعة من قراءتك..."></textarea></div></div><div class="study-actions"><button class="primary" id="saveChapterStudy">حفظ دراسة الإصحاح</button><small id="studySaveStatus" role="status">الحفظ محلي على هذا الجهاز.</small></div></section><p class="muted bible-credit">النص الحالي: Smith–Van Dyck (1865) — ترجمة فاندايك. <a href="https://ebible.org/find/details.php?id=arb-vd" target="_blank" rel="noopener">المصدر والترخيص</a>. لا نعرض ترجمة عربية أخرى داخل التطبيق قبل التحقق من ترخيص استخدامها.</p><section class="study-panel"><h3>آياتي المحفوظة</h3><p class="muted">احفظ الآيات المهمة أثناء القراءة وارجع لها في أي وقت.</p><div id="savedVersesList"></div></section><section class="study-panel"><h3>الأسفار القانونية الأولى</h3><p>العهد القديم (39 سفرًا) والعهد الجديد (27 سفرًا) متاحان في فهرس القراءة أعلاه.</p></section><section class="study-panel"><h3>الأسفار القانونية الثانية</h3><p>تشمل القائمة: طوبيا، يهوديت، تتمة أستير، الحكمة، يشوع بن سيراخ، باروخ، تتمة دانيال، المكابيين الأول والثاني، ومزمور 151.</p><p class="muted">نعرض النص الكامل من مصدر خارجي موثوق مؤقتًا؛ لم ندمج نصوصها في قارئ التطبيق بعد.</p><a class="source-link" href="https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__0-index.html" target="_blank" rel="noopener">قراءة الأسفار القانونية الثانية بالعربية</a><br><a class="source-link" href="https://saintbishoy.ca/wp-content/uploads/Deuterocanonical_Books_All.pdf" target="_blank" rel="noopener">ملف الأسفار القانونية الثانية — كنيسة مارمينا والبابا كيرلس</a></section><section class="study-panel"><h3>التفاسير والدراسة</h3><p>سنفصل تفسير الآباء عن الشروحات الحديثة، مع ذكر اسم الكاتب والمصدر لكل مادة. حاليًا هذه روابط لمصادر الدراسة وليست نصوصًا منسوخة داخل التطبيق.</p><a class="source-link" href="https://copticorthodox.church/coptic-cpl/map/" target="_blank" rel="noopener">المكتبة البابوية المركزية — قسم الكتاب المقدس والتفاسير</a><br><a class="source-link" href="https://spsa.church/bible/" target="_blank" rel="noopener">شروحات الكتاب المقدس وأقوال الآباء — كنيسة مار بطرس ومار أندراوس</a><br><a class="source-link" href="https://st-takla.org/" target="_blank" rel="noopener">موقع الأنبا تكلا — الكتاب المقدس والدراسات</a></section></section>`,
@@ -113,6 +213,8 @@ function renderChapterStudy(chapterNumber){const code=document.querySelector('#b
 function searchBibleBook(){if(!currentBibleBook)return;const q=document.querySelector('#bibleSearch').value.trim();if(!q){renderBibleChapter();return}const results=[];for(const ch of currentBibleBook.chapters){for(const v of ch.verses){if(v.text.includes(q))results.push({chapter:ch.chapter,...v})}}document.querySelector('#bibleStatus').textContent='نتائج البحث في السفر الحالي: '+results.length;document.querySelector('#bibleText').innerHTML=results.length?'<h3>نتائج البحث</h3>'+results.map(v=>'<div class="verse"><span class="verse-num">'+v.chapter+':'+v.number+'</span><span class="verse-text">'+escapeText(v.text)+'</span></div>').join(''):'<p class="muted">لا توجد نتائج مطابقة في هذا السفر.'}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.page));
 document.addEventListener('click',e=>{if(e.target.dataset.open)show(e.target.dataset.open)});
+document.querySelector('#openSettings').onclick=openSettings;
+applyAppearance();
 document.querySelector('#theme').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('kh-theme',next)};
 document.documentElement.dataset.theme=localStorage.getItem('kh-theme')||'light';show('home');
 </script>
