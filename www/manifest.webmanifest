@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "كلمة حياة",
+  "short_name": "كلمة حياة",
+  "description": "اقرأ الكتاب المقدس، احفظ الآيات، وسجّل تأملاتك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe5",
+  "theme_color": "#f3eee3",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
