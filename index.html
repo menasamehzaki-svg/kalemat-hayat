@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3eee3">
+<title>كلمة حياة</title>
+<style>
+:root{--bg:#f4efe5;--surface:#fffdf8;--text:#29291f;--muted:#777568;--accent:#68764e;--line:#e5dece}
+[data-theme="dark"]{--bg:#191c17;--surface:#252a21;--text:#f5f0e5;--muted:#b8b4a7;--accent:#bdc99a;--line:#3c4434}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:22px 18px}.wrap{max-width:920px;margin:auto;padding:0 16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:1.8rem;margin:0;color:var(--accent)}.tag{margin:0;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:13px;padding:9px 14px;background:var(--surface);color:var(--text)}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0}.tab.active,.primary{background:var(--accent);color:white;border-color:var(--accent)}
+main{padding:12px 0 42px}.hero,.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:1.25rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+input,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px;margin:6px 0 12px}
+.task{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}.task input{width:auto;margin:0}.done{text-decoration:line-through;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div><h1>كلمة حياة</h1><p class="tag">كلمتك مصباح لرجلي ونور لسبيلي</p></div><button id="theme" aria-label="تغيير المظهر">◐ المظهر</button></div></header>
+<div class="wrap">
+<nav aria-label="التنقل"><button class="tab active" data-page="home">الرئيسية</button><button class="tab" data-page="bible">الكتاب المقدس</button><button class="tab" data-page="notes">تأملاتي</button><button class="tab" data-page="tasks">مهامي</button></nav>
+<main id="app"></main>
+<footer>كلمة حياة · الإصدار الأولي</footer>
+</div>
+<script>
+const app=document.querySelector('#app');
+const views={
+home:`<section class="hero"><p style="color:var(--accent);font-weight:700">سلام ونعمة</p><h2>أهلاً بك في كلمة حياة</h2><p class="muted">مساحتك اليومية لقراءة الكتاب المقدس والتأمل في كلمة الله ومتابعة خطواتك الروحية.</p></section><div class="grid"><section class="card"><h2>📖 الكتاب المقدس</h2><p class="muted">انتقل إلى قسم القراءة والدراسة.</p><button data-open="bible">افتح القسم</button></section><section class="card"><h2>✍️ دفتر التأمل</h2><p class="muted">احتفظ بتأملاتك وأفكارك.</p><button data-open="notes">اكتب تأملك</button></section><section class="card"><h2>✓ مهامي</h2><p class="muted">تابع عاداتك وخطواتك اليومية.</p><button data-open="tasks">تابع مهامك</button></section></div>`,
+bible:`<section class="card"><h2>الكتاب المقدس</h2><p class="muted">سيُضاف فهرس الأسفار والأصحاحات ونص كتابي عربي موثوق في المرحلة التالية، بعد تحديد الترجمة ومصدر النص وحقوق استخدامه.</p><p>العهد القديم · العهد الجديد</p></section>`,
+notes:`<section class="card"><h2>دفتر التأمل</h2><label for="note">آية اليوم أو تأملك</label><textarea id="note" rows="7" placeholder="اكتب تأملك هنا..."></textarea><button class="primary" id="saveNote">حفظ على هذا الجهاز</button><p id="noteStatus" class="muted"></p></section>`,
+tasks:`<section class="card"><h2>مهامي اليومية</h2><input id="newTask" placeholder="اكتب مهمة جديدة"><button class="primary" id="addTask">إضافة</button><div id="taskItems"></div></section>`
+};
+function show(page){app.innerHTML=views[page];document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+if(page==='notes'){const n=document.querySelector('#note');n.value=localStorage.getItem('kh-note')||'';document.querySelector('#saveNote').onclick=()=>{localStorage.setItem('kh-note',n.value);document.querySelector('#noteStatus').textContent='تم الحفظ على هذا الجهاز.'}}
+if(page==='tasks'){let items=JSON.parse(localStorage.getItem('kh-tasks')||'[]');const draw=()=>{document.querySelector('#taskItems').innerHTML=items.map((x,i)=>'<div class="task"><input type="checkbox" data-index="'+i+'" '+(x.done?'checked':'')+'><span class="'+(x.done?'done':'')+'">'+escapeText(x.text)+'</span></div>').join('');document.querySelectorAll('[data-index]').forEach(c=>c.onchange=()=>{items[+c.dataset.index].done=c.checked;localStorage.setItem('kh-tasks',JSON.stringify(items));draw()})};document.querySelector('#addTask').onclick=()=>{const f=document.querySelector('#newTask');if(f.value.trim()){items.push({text:f.value.trim(),done:false});localStorage.setItem('kh-tasks',JSON.stringify(items));f.value='';draw()}};draw()}}
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.page));
+document.addEventListener('click',e=>{if(e.target.dataset.open)show(e.target.dataset.open)});
+document.querySelector('#theme').onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('kh-theme',next)};
+document.documentElement.dataset.theme=localStorage.getItem('kh-theme')||'light';show('home');
+</script>
+</body>
+</html>
